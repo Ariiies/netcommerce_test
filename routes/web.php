@@ -1,6 +1,9 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\TestController;
+use App\Http\Controllers\TaskController;
+use App\Http\Controllers\CompanyController;
 
 /*
 |--------------------------------------------------------------------------
@@ -13,6 +16,10 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
+// ruta por defecto que viene con laravel al crear el proyecto
 Route::get('/', function () {
     return view('welcome');
 });
+
+// ruta para el metodo de prueba en TestController
+Route::get('/test', [TestController::class, 'test'])->name('test.test');

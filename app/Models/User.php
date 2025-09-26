@@ -7,6 +7,8 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
+use App\Models\Task;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class User extends Authenticatable
 {
@@ -42,4 +44,11 @@ class User extends Authenticatable
         'email_verified_at' => 'datetime',
         'password' => 'hashed',
     ];
+
+    // funcion que define la relacion uno a muchos entre User y Task
+    public function tasks(): HasMany
+    {
+        // aunque no es necesario especificar als llaves, me gusta hacerlo para tenerlo claro
+        return $this->hasMany(Task::class, 'user_id', 'id');
+    }
 }

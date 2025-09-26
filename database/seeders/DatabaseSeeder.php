@@ -12,11 +12,11 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // \App\Models\User::factory(10)->create();
-
-        // \App\Models\User::factory()->create([
-        //     'name' => 'Test User',
-        //     'email' => 'test@example.com',
-        // ]);
+    // aqui se llaman los seeders para los 3 modelos del proyecto
+    $this->call([
+        CompanySeeder::class,
+        UserSeeder::class,
+        TaskSeeder::class,
+    ]);
     }
 }
